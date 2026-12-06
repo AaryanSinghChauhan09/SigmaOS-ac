@@ -210,8 +210,7 @@ fn main() -> ExitCode {
         "top" => {
             let mut by_mem = false;
             let mut limit = 10usize;
-            let mut it = cmd_args.iter();
-            while let Some(a) = it.next() {
+            for a in cmd_args {
                 match a.as_str() {
                     "--cpu" => by_mem = false,
                     "--mem" => by_mem = true,

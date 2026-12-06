@@ -225,7 +225,7 @@ impl AccountingManager {
     /// Get top processes by CPU time
     pub fn get_top_processes_by_cpu(&self, limit: usize) -> Vec<&AccountingRecord> {
         let mut processes: Vec<&AccountingRecord> = self.records.iter().collect();
-        processes.sort_by(|a, b| b.cpu_time.cmp(&a.cpu_time));
+        processes.sort_by_key(|p| std::cmp::Reverse(p.cpu_time));
         processes.truncate(limit);
         processes
     }
@@ -233,7 +233,7 @@ impl AccountingManager {
     /// Get top processes by memory usage
     pub fn get_top_processes_by_memory(&self, limit: usize) -> Vec<&AccountingRecord> {
         let mut processes: Vec<&AccountingRecord> = self.records.iter().collect();
-        processes.sort_by(|a, b| b.memory_usage.cmp(&a.memory_usage));
+        processes.sort_by_key(|p| std::cmp::Reverse(p.memory_usage));
         processes.truncate(limit);
         processes
     }
@@ -711,12 +711,12 @@ mod tests {
 
         // Process is still running
         let duration = manager.get_process_duration(1234).unwrap();
-        assert!(duration >= 0);
+        assert!(duration <= 3600);
 
         // End process
         manager.end_process(1234, 0);
         let duration = manager.get_process_duration(1234).unwrap();
-        assert!(duration >= 0);
+        assert!(duration <= 3600);
     }
 
     #[test]
