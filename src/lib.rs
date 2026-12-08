@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-ac — comprehensive accounting component.
 //!
 //! Provides accounting functionality for process accounting, including

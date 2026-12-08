@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-ac — process accounting and billing CLI.
 //!
 //! Commands:
