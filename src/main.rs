@@ -22,9 +22,7 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-ac [--file PATH] <command>\n\
+const USAGE: &str = "usage: sigmaos-ac [--file PATH] <command>\n\
          \n\
          commands:\n\
          \x20 start <pid> <comm> <uid> <gid> [args...]\n\
@@ -33,9 +31,16 @@ fn usage() -> ! {
          \x20 list [--user UID] [--comm NAME]\n\
          \x20 top [--cpu|--mem] [N]\n\
          \x20 billing\n\
-         \x20 stats"
-    );
+         \x20 stats";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn state_path(args: &[String]) -> Result<(PathBuf, Vec<String>), ExitCode> {
@@ -81,7 +86,7 @@ fn parse_u64(s: &str, what: &str) -> Result<u64, ExitCode> {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let (path, rest) = match state_path(&args) {
         Ok(v) => v,
