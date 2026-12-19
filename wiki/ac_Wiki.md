@@ -1,47 +1,33 @@
 # SigmaOS-ac Component Wiki
 
-## Overview
-SigmaOS-ac provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports
 
-## Principles
-- **Single Responsibility**: Each component has a single well-defined purpose
-- **SigmaOS-ac Abstraction**: Clear abstraction over the component's APIs and functionality
-- **Fail-Fast on SigmaOS-ac Initialization Errors**: Fail-fast principle for initialization errors
-- **Deterministic SigmaOS-ac Setup**: Deterministic initialization and configuration
-- **Clear Abstraction Over SigmaOS-ac APIs**: Well-defined, clear APIs
-- **Composition over Inheritance for SigmaOS-ac extensions**: Use composition patterns for extensions
+## Component contract
 
-## Architecture
-SigmaOS-ac follows a SigmaOS-ac pattern:
-- **SigmaOS-ac Core**: Provides SigmaOS-ac support, SigmaOS-ac management, and SigmaOS-ac tracking
-- **Management**: Supports SigmaOS-ac management, SigmaOS-ac configuration, and SigmaOS-ac lifecycle
-- **Tracking**: Supports SigmaOS-ac status, SigmaOS-ac tracking, and SigmaOS-ac lifecycle
-- **Error Handling**: Fail-fast on invalid SigmaOS-ac configurations or unsupported SigmaOS-ac types
+- **Provides:** component
+- **Depends on:** SigmaOS-system
+- **Maturity:** Implemented
+- **Language:** rust
 
-## API
-The component provides the following public APIs:
-- Manage a SigmaOS-ac by given configuration
-- Register a SigmaOS-ac by given name
-- Get SigmaOS-ac status and SigmaOS-ac availability
-- Track SigmaOS-ac management and SigmaOS-ac tracking
-- Error types for SigmaOS-ac failure scenarios or unsupported SigmaOS-ac types
+## Engineering principles
 
-## Test Structure (Arrange-Act-ASSERT)
-All tests follow the AAA pattern:
-1. **Arrange**: Set up test environment with specific SigmaOS-ac configuration
-2. **Act**: Execute the code under test (SigmaOS-ac init, SigmaOS-ac management)
-3. **Assert**: Verify the expected SigmaOS-ac results
+SigmaOS components follow fleet-wide rules: single responsibility,
+fail-fast errors, secure defaults, SOLID/GRASP, DRY/KISS/YAGNI,
+AAA + FIRST testing, SigmaOS identity only, GPL-3.0-or-later, and
+`#![forbid(unsafe_code)]` outside kernel/driver modules.
 
-## Development
-- Follows best practices with clear abstraction boundaries
-- SigmaOS-ac initialization is best-effort; gracefully degrades on unsupported configurations
-- Comprehensive error types for all SigmaOS-ac failure scenarios
-- Unit tests provided for SigmaOS-ac management and configuration
-- Integration tests for full SigmaOS-ac system with actual SigmaOS-ac integration
+## Development & verification
 
-## TODO
-- Add support for additional SigmaOS-ac types
-- Expand SigmaOS-ac capabilities (SigmaOS-ac features, SigmaOS-ac configurations, SigmaOS-ac tracking)
-- Add lifecycle features (SigmaOS-ac tracking, SigmaOS-ac lifecycle, SigmaOS-ac propagation)
-- Create integration tests with actual SigmaOS-ac systems and SigmaOS-ac integration
-- Implement SigmaOS-ac persistence and SigmaOS-ac state management
+- Run the build/test/lint gates documented in `AGENTS.md` and `README.md`
+  before committing (e.g. `cargo build`, `cargo test`,
+  `cargo clippy -- -D warnings`, `cargo fmt --check` for Rust crates).
+- Agents must read `.agents/skills/sigmaos-ac-maintenance/SKILL.md` before changing code, tests, manifests, or docs.
+
+## See Also
+
+- [Home](Home.md)
+- [SigmaOS connector](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet registry and hub
+
+---
+
+*This page summarizes registry metadata; implementation status is established from the component repository's source, CI, and release evidence.*
