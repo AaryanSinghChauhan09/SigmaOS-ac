@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ac-maintenance
-description: Maintain SigmaOS-ac (system): Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports.
+description: "Maintain SigmaOS-ac (system): Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports."
 ---
 
 # SigmaOS-ac Maintenance & Parity Skill
