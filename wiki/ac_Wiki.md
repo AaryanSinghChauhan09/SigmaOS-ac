@@ -4,7 +4,7 @@ Provides accounting functionality for process accounting, including command exec
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-ac`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
