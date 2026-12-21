@@ -4,7 +4,7 @@ This crate is currently an empty no_std library scaffold. No ac command or other
 
 ## Overview
 
-`SigmaOS-ac` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-ac` — Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
