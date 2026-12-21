@@ -7,7 +7,7 @@ description = "Provides accounting functionality for process accounting, includi
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-ac"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
