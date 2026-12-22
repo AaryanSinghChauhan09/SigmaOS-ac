@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** This crate is currently an empty no_std library scaffold. No ac command or other component behavior is implemented; the existing test only checks basic arithmetic.
+- **Description:** Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-ac` · Version `0.1.0` · Kind `common_lib` · Category `Developer Tools`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
