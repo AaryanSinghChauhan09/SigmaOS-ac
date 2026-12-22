@@ -3,7 +3,7 @@ name = "sigmaos-ac"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS ac component"
+description = "Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports."
 license = "GPL-3.0-or-later"
 
 [lib]
