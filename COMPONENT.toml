@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Provides accounting functionality for process accounting, including command execution tracking, resource usage monitoring, and billing reports."
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
